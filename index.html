@@ -420,11 +420,11 @@ footer{padding:0 0 40px}
 
   <div class="qr-card t-classic" id="qr-card">
     <div class="qr-frame" id="qr-box" aria-label="UPI QR Code"></div>
-    <div class="qr-upi">UPI: 9286911292@fam · <span id="qr-amt-label">₹50</span></div>
+    <div class="qr-upi">UPI: 9548586496@upi · <span id="qr-amt-label">₹50</span></div>
   </div>
 
   <div class="donate-actions">
-    <a class="cta" id="upi-pay-link" href="upi://pay?pa=9286911292@fam&pn=Limas&am=50&cu=INR&tn=Support%20Limas">Pay ₹50 via UPI</a>
+    <a class="cta" id="upi-pay-link" href="upi://pay?pa=9548586496@upi&pn=Limas&am=50&cu=INR&tn=Support%20Limas">Pay ₹50 via UPI</a>
     <button class="reset-btn" id="copy-upi" type="button" style="height:44px;padding:0 18px">Copy UPI</button>
   </div>
 </div></dialog>
@@ -436,7 +436,8 @@ footer{padding:0 0 40px}
    folder: exact folder name next to index.html (each contains 1, 2, 3, 4)
    ext: file extension for that folder's photos (avif for item 1, jpg for the rest) */
 const PHOTOS = 4;
-const UPI_ID = "9286911292@fam";
+const UPI_ID = "9548586496@upi";
+const UPI_NAME = "Limas";
 const DEFAULT_ACCENT = "#4a3fd1";
 const CATALOG = [
   { id:1, name:"Men Washed Mid-Rise Baggy Jeans", brand:"BUDA JEANS CO", category:"Jeans",  store:"Ajio", url:"https://ajiio.in/8Ll7S0b", folder:"Men Washed Mid-Rise Baggy Jeans by BUDA JEANS CO", ext:"avif" },
@@ -510,7 +511,7 @@ const qrColors = {
 
 function updateDonateUI(){
   const amt = Math.max(1, parseInt(state.amount, 10) || 50);
-  const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Limas&am=${amt}&cu=INR&tn=${encodeURIComponent('Support Limas')}`;
+  const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent('Support Limas')}`;
   $('#upi-pay-link').href = upiUrl;
   $('#upi-pay-link').textContent = `Pay ₹${amt} via UPI`;
   $('#qr-amt-label').textContent = `₹${amt}`;
@@ -519,11 +520,11 @@ function updateDonateUI(){
   const box = $('#qr-box');
   try {
     if (typeof qrcode === 'function') {
-      const qr = qrcode(0, 'M');
+      const qr = qrcode(0, 'L');
       qr.addData(upiUrl);
       qr.make();
       const palette = qrColors[state.qrTheme] || qrColors['t-classic'];
-      box.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0, scalable: true })
+      box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true })
         .replace(/fill="#000000"/g, `fill="${palette.fg}"`)
         .replace(/fill="#ffffff"/g, `fill="${palette.bg}"`);
     } else {
