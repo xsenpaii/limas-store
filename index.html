@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limas | Fashion worth the click</title>
+<meta name="description" content="A hand-picked edit of fashion, footwear and beauty from stores across the web.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='14' fill='%231b1530'/%3E%3Cpath d='M17 12V32Q17 36 21 36H33' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='15' r='3.2' fill='%23cfc6ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+/* show the intro once per visit */
+try{ if(!sessionStorage.getItem('limas_seen')){ document.documentElement.classList.add('splash'); sessionStorage.setItem('limas_seen','1'); } }
+catch(e){ document.documentElement.classList.add('splash'); }
+</script>
+<style>
+:root{
+  --ink:#1b1530; --ink-2:#2c2547; --muted:#625c78; --accent:#4a3fd1;
+  --font:'Nunito','SF Pro Rounded',system-ui,-apple-system,sans-serif;
+  --d:0s;
+}
+html.splash{--d:2s}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:#e9ecf1;color:var(--ink);font:500 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px)}
+
+/* calm, muted backdrop for the glass */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(165deg,#f1f3f7,#e4e8ef)}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 26s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:44vmax;height:44vmax;background:#c2cbe2;opacity:.75;left:-12vmax;top:-12vmax}
+.bg i:nth-child(2){width:36vmax;height:36vmax;background:#d8d0e8;opacity:.65;right:-10vmax;top:20vh;animation-delay:-9s}
+.bg i:nth-child(3){width:40vmax;height:40vmax;background:#cdd7e6;opacity:.7;left:20vw;bottom:-20vmax;animation-delay:-15s}
+@keyframes drift{to{transform:translate(5vmax,-4vmax) scale(1.1)}}
+
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.36));
+  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 12px 36px rgba(40,36,80,.1),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 12% 0%,rgba(255,255,255,.5),transparent 55%)}
+
+/* intro splash */
+#splash{display:none}
+html.splash #splash{display:grid;position:fixed;inset:0;z-index:100;place-items:center;
+  background:rgba(236,239,244,.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  animation:splashOut .6s ease 1.95s forwards}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-in svg{width:104px;height:104px;overflow:visible;filter:drop-shadow(0 18px 30px rgba(27,21,48,.25))}
+.sp-box{transform-origin:center;transform:scale(.55);opacity:0;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) .1s forwards}
+.sp-l{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s cubic-bezier(.5,0,.2,1) .5s forwards}
+.sp-dot{transform-origin:33px 15px;transform:scale(0);animation:pop .4s cubic-bezier(.2,.9,.3,1.4) 1.2s forwards}
+.sp-name{display:flex;font-weight:900;font-size:34px;letter-spacing:-.03em}
+.sp-name span{opacity:0;transform:translateY(14px);animation:fadeUp .5s ease forwards}
+.sp-name span:nth-child(1){animation-delay:1.0s}.sp-name span:nth-child(2){animation-delay:1.06s}
+.sp-name span:nth-child(3){animation-delay:1.12s}.sp-name span:nth-child(4){animation-delay:1.18s}
+.sp-name span:nth-child(5){animation-delay:1.24s}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+header{position:sticky;top:0;z-index:30;padding:12px 0 0}
+.bar{display:flex;align-items:center;gap:10px;height:64px;padding:0 10px 0 14px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:24px;letter-spacing:-.03em;flex:none}
+.logo svg{width:36px;height:36px;filter:drop-shadow(0 4px 8px rgba(27,21,48,.25))}
+.sp{flex:1}
+.search{flex:0 1 240px;min-width:0}
+.search input{width:100%;height:42px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.55);border-radius:999px;padding:0 18px;outline-offset:2px;font-weight:600}
+.search input::placeholder{color:#8a849e}
+.btn{height:42px;padding:0 20px;border-radius:999px;background:linear-gradient(135deg,var(--ink-2),var(--ink));color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(27,21,48,.28),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.ghost{font-size:14px;font-weight:700;padding:0 10px;white-space:nowrap}
+@media(max-width:700px){.hide-s{display:none}.logo{font-size:21px}.logo svg{width:32px;height:32px}.btn{padding:0 14px}}
+
+.hero{padding:clamp(44px,8vw,100px) 0 clamp(26px,4vw,44px);text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:26px;opacity:0;animation:fadeUp .7s ease calc(var(--d) + .0s) forwards}
+.badge svg{width:24px;height:24px}
+.hero h1{font-weight:900;font-size:clamp(2.9rem,9vw,7rem);line-height:.98;letter-spacing:-.05em}
+.hero h1 .l{display:block;overflow:hidden;padding:0 .04em .12em}
+.hero h1 .l b{display:block;font-weight:inherit;transform:translateY(105%);animation:up .95s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .1s) forwards}
+.hero h1 .l:nth-child(2) b{animation-delay:calc(var(--d) + .22s)}
+@keyframes up{to{transform:none}}
+.grad{position:relative;display:inline-block;background:linear-gradient(100deg,var(--ink) 10%,var(--accent) 60%,#8b7fe8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:300}
+.swoosh{display:block;width:min(60%,420px);height:auto;margin:-.1em auto 0;overflow:visible}
+.swoosh path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;animation:draw 1s ease calc(var(--d) + 1.0s) forwards}
+.hero p{margin:22px auto 0;max-width:36ch;font-size:clamp(16px,2vw,20px);font-weight:600;color:var(--muted);opacity:0;animation:fadeUp .8s ease calc(var(--d) + .7s) forwards}
+
+.tools{display:flex;justify-content:center;margin-bottom:28px}
+.chips{display:inline-flex;gap:4px;padding:5px;border-radius:999px;flex-wrap:wrap;justify-content:center}
+.chip{height:40px;padding:0 20px;border-radius:999px;font-weight:800;font-size:14px;transition:background .25s,box-shadow .25s}
+.chip[aria-pressed=true]{background:#fff;box-shadow:0 4px 14px rgba(40,36,80,.16)}
+
+/* 2 columns on phones, 3 on tablets, 4 on desktop */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:64px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+
+/* Card: image sits unobstructed on top, title & Buy it button live below it */
+.card{border-radius:26px;padding:8px;display:flex;flex-direction:column;gap:8px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-4px)}
+
+.media{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#e3e7f1,#cdd4e6);flex:none}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;height:100%}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:5px;justify-content:center;pointer-events:none;z-index:2}
+.dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:width .25s,background .25s}
+.dots i.on{width:18px;background:#fff}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:32px;height:32px;border-radius:50%;display:none;place-items:center;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);font-weight:900;font-size:19px;line-height:1;padding-bottom:2px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.arr.l{left:8px}.arr.r{right:8px}
+@media(hover:hover){.media:hover .arr{display:grid}}
+.top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;z-index:3;pointer-events:none}
+.top > *{pointer-events:auto}
+.tag{max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(8px)}
+.heart{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);flex:none}
+.heart svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:2.2;transition:transform .25s}
+.heart[aria-pressed=true] svg{fill:#f43f6e;stroke:#f43f6e;transform:scale(1.14)}
+
+.info{display:flex;flex-direction:column;gap:8px;padding:2px 4px 4px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.name{font-weight:800;font-size:13.5px;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cta{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;padding:0 12px;border-radius:999px;background:linear-gradient(135deg,var(--ink-2),var(--ink));color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 14px rgba(27,21,48,.22),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+
+@media(min-width:720px){
+  .card{border-radius:30px;padding:10px;gap:10px}
+  .media{border-radius:22px}
+  .tag{font-size:12px;padding:5px 12px}.heart{width:36px;height:36px}
+  .info{padding:2px 6px 6px}
+  .name{font-size:15px}
+  .cta{min-height:42px;font-size:13.5px}
+}
+.empty{grid-column:1/-1;padding:70px 0;text-align:center;color:var(--muted);font-weight:700}
+
+/* Product Detail Page View */
+#product-view{padding-bottom:64px}
+.pv-back{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:20px;transition:transform .2s}
+.pv-back:hover{transform:translateX(-2px)}
+.pv-card{border-radius:34px;padding:clamp(14px,3vw,28px);display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,36px);margin-bottom:44px}
+@media(min-width:780px){.pv-card{grid-template-columns:1.05fr 1fr;align-items:start}}
+.pv-media{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#e3e7f1,#cdd4e6)}
+.pv-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.pv-thumbs::-webkit-scrollbar{display:none}
+.pv-thumbs button{width:64px;height:78px;border-radius:14px;overflow:hidden;flex:none;border:2px solid transparent;opacity:.65;transition:.2s;padding:0}
+.pv-thumbs button.on{border-color:var(--accent);opacity:1}
+.pv-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+.pv-details{display:flex;flex-direction:column;gap:14px;padding:4px 0}
+.pv-brand{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95)}
+.pv-title{font-weight:900;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.1;letter-spacing:-.03em}
+.pv-store{font-size:15px;font-weight:700;color:var(--muted)}
+.pv-store b{color:var(--ink)}
+.pv-note{font-size:14.5px;color:#3f3959;font-weight:600;line-height:1.55}
+.pv-actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+.pv-actions .cta{min-height:50px;font-size:15px;flex:1}
+.pv-actions .heart{width:50px;height:50px}
+
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 18px;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-weight:900;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:-.03em}
+.sec-head span{font-size:13.5px;font-weight:700;color:var(--muted)}
+
+dialog{border:0;padding:0;max-width:min(460px,92vw);width:100%;border-radius:32px;background:transparent;color:var(--ink)}
+dialog::backdrop{background:rgba(30,26,60,.35);backdrop-filter:blur(8px)}
+dialog .glass{border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.68))}
+.dlg{padding:28px}
+.dlg h2{font-weight:900;font-size:28px;line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+.dlg p{color:#3b3555;margin-bottom:12px;font-size:15px;font-weight:600}
+.dlg .cta{display:inline-flex;padding:0 28px;width:auto;min-height:44px;font-size:14px}
+.x{float:right;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75);margin:-6px -6px 0 0;font-weight:800}
+.row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(27,21,48,.1)}
+.row .dot{width:46px;height:56px;border-radius:12px;flex:none;background:linear-gradient(135deg,#e3e7f1,#cdd4e6);overflow:hidden}
+.row .dot img{width:100%;height:100%;object-fit:cover;display:block}
+.row .r-txt{min-width:0;flex:1;cursor:pointer}
+.row b{display:block;font-size:14px;line-height:1.25;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row span{font-size:13px;color:var(--muted);font-weight:600}
+.row .cta{min-height:36px;width:auto;padding:0 16px;margin-left:auto;font-size:13px}
+
+footer{padding:0 0 40px}
+.foot{border-radius:32px;padding:clamp(22px,4vw,44px)}
+.foot .fl{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(2.2rem,7vw,4rem);line-height:1;letter-spacing:-.05em;margin-bottom:16px}
+.foot .fl svg{width:clamp(40px,7vw,64px);height:clamp(40px,7vw,64px)}
+.foot p{max-width:62ch;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.foot .f{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px;font-size:14px;font-weight:700}
+.foot button{text-decoration:underline;text-underline-offset:4px;font-weight:800;font-size:14px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);padding:12px 24px;border-radius:999px;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+  html.splash #splash{display:none}
+  .hero h1 .l b{transform:none}.badge,.hero p{opacity:1}.swoosh path{stroke-dashoffset:0}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<!-- shared logo mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3160"/><stop offset="1" stop-color="#14102a"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <symbol id="mark" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg)"/>
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#sheen)"/>
+    <path d="M17 12V32Q17 36 21 36H33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33" cy="15" r="3.2" fill="#cfc6ff"/>
+  </symbol>
+</svg>
+
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <svg viewBox="0 0 48 48">
+      <g class="sp-box"><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg)"/><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#sheen)"/></g>
+      <path class="sp-l" pathLength="1" d="M17 12V32Q17 36 21 36H33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="sp-dot" cx="33" cy="15" r="3.2" fill="#cfc6ff"/>
+    </svg>
+    <div class="sp-name"><span>L</span><span>i</span><span>m</span><span>a</span><span>s</span></div>
+  </div>
+</div>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap">
+    <div class="bar glass">
+      <a class="logo" href="#top" id="go-home" aria-label="Limas home"><svg aria-hidden="true"><use href="#mark"/></svg>Limas</a>
+      <div class="sp"></div>
+      <div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search products"></div>
+      <button class="btn" id="open-saved">Saved (<span id="count">0</span>)</button>
+      <button class="ghost hide-s" id="open-disc">Disclosure</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Home Catalog View -->
+  <div id="home-view">
+    <section class="wrap hero">
+      <div class="badge glass"><svg aria-hidden="true"><use href="#mark"/></svg>The Limas edit</div>
+      <h1>
+        <span class="l"><b>Fashion</b></span>
+        <span class="l"><b><span class="grad">worth the click.</span></b></span>
+      </h1>
+      <svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 16 C 90 4, 200 4, 394 12"/></svg>
+      <p>A hand-picked edit of what's worth wearing, gathered from your favourite stores in one place.</p>
+    </section>
+    <div class="wrap">
+      <div class="tools"><div class="chips glass" id="chips" role="group" aria-label="Filter by category" hidden></div></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <!-- Product Detail View (hidden until a product is clicked) -->
+  <section class="wrap" id="product-view" hidden></section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="foot glass">
+    <div class="fl"><svg aria-hidden="true"><use href="#mark"/></svg>Limas</div>
+    <p>Limas is a curated showcase. We don't sell, ship or take payments. Every product link takes you to the store that sells it, and that store handles your order, delivery and returns.</p>
+    <p>Affiliate disclosure: some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <div class="f"><button id="foot-disc">Affiliate disclosure</button><span>© 2026 Limas</span></div>
+  </div></div>
+</footer>
+
+<dialog id="d-saved"><div class="glass dlg"><button class="x" data-close aria-label="Close">✕</button><h2>Saved items</h2><div id="saved-list"></div></div></dialog>
+<dialog id="d-disc"><div class="glass dlg"><button class="x" data-close aria-label="Close">✕</button><h2>Affiliate disclosure</h2>
+  <p>Limas is a curated showcase of fashion, footwear and beauty. We don't handle checkout, inventory or delivery.</p>
+  <p>Our "Buy it" buttons open the partner store through affiliate links. The store manages your purchase, shipping and returns.</p>
+  <p>If you buy through these links, we may earn a commission. It costs you nothing extra.</p>
+  <button class="cta" data-close>Got it</button></div></dialog>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== EDIT YOUR PRODUCTS HERE =====
+   folder: exact folder name next to index.html (each contains 1, 2, 3, 4)
+   ext: file extension for that folder's photos (avif for item 1, jpg for the rest) */
+const PHOTOS = 4;
+const CATALOG = [
+  { id:1, name:"Men Washed Mid-Rise Baggy Jeans", brand:"BUDA JEANS CO", category:"Jeans",  store:"Ajio", url:"https://ajiio.in/8Ll7S0b", folder:"Men Washed Mid-Rise Baggy Jeans by BUDA JEANS CO", ext:"avif" },
+  { id:2, name:"Green Jeans for Men",             brand:"NEONOMAD",      category:"Jeans",  store:"Ajio", url:"https://ajiio.in/M6iGzrS", folder:"Green Jeans for Men by NEONOMAD",                  ext:"jpg"  },
+  { id:3, name:"Maya Blue Jeans for Men",         brand:"KOTTY",         category:"Jeans",  store:"Ajio", url:"https://ajiio.in/05DE4Ay", folder:"Maya Blue Jeans for Men by KOTTY",                 ext:"jpg"  },
+  { id:4, name:"Cream Shirts for Men",            brand:"THE BEAR HOUSE",category:"Shirts", store:"Ajio", url:"https://ajiio.in/Hlq0eDW", folder:"Cream Shirts for Men by THE BEAR HOUSE",           ext:"jpg"  },
+  { id:5, name:"White Shirts for Men",            brand:"THE BEAR HOUSE",category:"Shirts", store:"Ajio", url:"https://ajiio.in/bF9rf3H", folder:"White Shirts for Men by THE BEAR HOUSE",           ext:"jpg"  },
+  { id:6, name:"Maroon Shirts for Men",           brand:"THE BEAR HOUSE",category:"Shirts", store:"Ajio", url:"https://ajiio.in/YJr85AV", folder:"Maroon Shirts for Men by THE BEAR HOUSE",          ext:"jpg"  }
+];
+
+const $ = s => document.querySelector(s);
+const state = { cat:'All', q:'', saved:new Set(), activeId:null };
+const REL = 'nofollow sponsored noopener noreferrer';
+
+try {
+  const ok = new Set(CATALOG.map(p=>p.id));
+  JSON.parse(localStorage.getItem('limas_saved')||'[]').forEach(i=>ok.has(+i)&&state.saved.add(+i));
+} catch(e){}
+const persist = () => { try{ localStorage.setItem('limas_saved', JSON.stringify([...state.saved])); }catch(e){} };
+
+const getImgs = p => p.folder ? Array.from({length:PHOTOS},(_,i)=>`${encodeURIComponent(p.folder)}/${i+1}.${p.ext || 'jpg'}`) : [];
+
+const cats = ['All', ...new Set(CATALOG.map(p=>p.category))];
+if (cats.length > 2) {
+  const c = $('#chips'); c.hidden = false;
+  c.innerHTML = cats.map(x=>`<button class="chip" data-cat="${x}" aria-pressed="${x==='All'}">${x}</button>`).join('');
+  c.addEventListener('click', e=>{
+    const b = e.target.closest('[data-cat]'); if(!b) return;
+    state.cat = b.dataset.cat;
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    if (state.activeId !== null) closeProduct();
+    render();
+  });
+}
+
+$('#q').addEventListener('input', e=>{
+  state.q = e.target.value.trim().toLowerCase();
+  if (state.activeId !== null) closeProduct();
+  render();
+});
+
+const heart = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.7 5 17.7 5 21 5 23.1 8.3 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>`;
+
+function cardHTML(p){
+  const on = state.saved.has(p.id);
+  const imgs = getImgs(p);
+  return `<article class="card glass" data-open="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}">
+    <div class="media">
+      ${imgs.length?`<div class="gal">${imgs.map(src=>`<div class="slide"><img src="${src}" alt="${p.name}" referrerpolicy="no-referrer" loading="lazy" onerror="imgFail(this)"></div>`).join('')}</div>
+      <button class="arr l" data-dir="-1" aria-label="Previous photo">‹</button><button class="arr r" data-dir="1" aria-label="Next photo">›</button>
+      <div class="dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+      <div class="top">
+        <span class="tag">${p.brand||p.category}</span>
+        <button class="heart" data-save="${p.id}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save for later'}">${heart}</button>
+      </div>
+    </div>
+    <div class="info">
+      <div class="meta"><span>${p.category}</span><span>${p.store}</span></div>
+      <div class="name">${p.name}</div>
+      <a class="cta" href="${p.url}" target="_blank" rel="${REL}">Buy it</a>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const items = CATALOG.filter(p => (state.cat==='All'||p.category===state.cat) && (p.name+' '+p.brand+' '+p.category+' '+p.store).toLowerCase().includes(state.q));
+  $('#grid').innerHTML = items.length ? items.map(cardHTML).join('') : `<div class="empty">Nothing matches that search. Try another word or choose All.</div>`;
+  $('#count').textContent = state.saved.size;
+}
+
+function openProduct(id, push=true){
+  const p = CATALOG.find(x=>x.id===id);
+  if (!p) return;
+  state.activeId = id;
+  if (push) history.pushState({productId:id}, '', `#product-${id}`);
+
+  const imgs = getImgs(p);
+  const on = state.saved.has(p.id);
+  const others = CATALOG.filter(x=>x.id!==id);
+
+  $('#home-view').hidden = true;
+  const pv = $('#product-view');
+  pv.hidden = false;
+  pv.innerHTML = `
+    <div style="padding-top:20px">
+      <button class="pv-back glass" id="pv-back">← Back to edit</button>
+      <div class="pv-card glass">
+        <div>
+          <div class="pv-media">
+            ${imgs.length?`<div class="gal" id="pv-gal">${imgs.map(src=>`<div class="slide"><img src="${src}" alt="${p.name}" referrerpolicy="no-referrer" onerror="imgFail(this)"></div>`).join('')}</div>
+            <button class="arr l" data-dir="-1" aria-label="Previous photo">‹</button><button class="arr r" data-dir="1" aria-label="Next photo">›</button>
+            <div class="dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+          </div>
+          ${imgs.length>1?`<div class="pv-thumbs" id="pv-thumbs">${imgs.map((src,i)=>`<button class="${i?'':'on'}" data-idx="${i}" aria-label="Photo ${i+1}"><img src="${src}" alt="" onerror="this.closest('button').remove()"></button>`).join('')}</div>`:''}
+        </div>
+        <div class="pv-details">
+          <span class="pv-brand">${p.brand} · ${p.category}</span>
+          <h1 class="pv-title">${p.name}</h1>
+          <p class="pv-store">Available on <b>${p.store}</b></p>
+          <p class="pv-note">Hand-picked for the Limas edit. Click <b>Buy it</b> to view current pricing, sizes, and checkout directly on ${p.store}. Shipping and returns are handled by the store.</p>
+          <div class="pv-actions">
+            <a class="cta" href="${p.url}" target="_blank" rel="${REL}">Buy it on ${p.store}</a>
+            <button class="heart" data-save="${p.id}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save for later'}">${heart}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>More from ${p.store} &amp; partner stores</h2>
+        <span>Explore other picks</span>
+      </div>
+      <div class="grid" id="pv-more">${others.map(cardHTML).join('')}</div>
+    </div>
+  `;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function closeProduct(push=true){
+  state.activeId = null;
+  $('#product-view').hidden = true;
+  $('#home-view').hidden = false;
+  if (push && location.hash.startsWith('#product-')) {
+    history.pushState({}, '', location.pathname + location.search);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+window.addEventListener('popstate', ()=>{
+  const m = location.hash.match(/^#product-(\d+)$/);
+  if (m) openProduct(+m[1], false);
+  else closeProduct(false);
+});
+
+$('#go-home').addEventListener('click', e=>{
+  if (state.activeId !== null) {
+    e.preventDefault();
+    closeProduct();
+  }
+});
+
+function imgFail(img){
+  const box = img.closest('.media, .pv-media');
+  img.closest('.slide').remove();
+  if (!box) return;
+  const n = box.querySelectorAll('.slide').length;
+  if (n === 0) {
+    box.querySelectorAll('.gal,.arr,.dots').forEach(e=>e.remove());
+    return;
+  }
+  const d = box.querySelector('.dots');
+  if (d) d.innerHTML = Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  if (n === 1) box.querySelectorAll('.dots,.arr').forEach(e=>e.remove());
+}
+
+document.addEventListener('scroll', e=>{
+  const g = e.target;
+  if (!g.classList || !g.classList.contains('gal')) return;
+  const i = Math.round(g.scrollLeft / g.clientWidth);
+  const box = g.closest('.media, .pv-media');
+  if (box) box.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on', k===i));
+  if (g.id === 'pv-gal') {
+    document.querySelectorAll('#pv-thumbs button').forEach((b,k)=>b.classList.toggle('on', k===i));
+  }
+}, true);
+
+document.addEventListener('click', e=>{
+  if (e.target.closest('#pv-back')) { closeProduct(); return; }
+
+  const thumb = e.target.closest('#pv-thumbs button');
+  if (thumb) {
+    const g = $('#pv-gal');
+    if (g) g.scrollTo({left:+thumb.dataset.idx * g.clientWidth, behavior:'smooth'});
+    return;
+  }
+
+  const a = e.target.closest('[data-dir]');
+  if (a) {
+    e.stopPropagation();
+    const g = a.closest('.media, .pv-media').querySelector('.gal');
+    g.scrollBy({left:+a.dataset.dir*g.clientWidth, behavior:'smooth'});
+    return;
+  }
+
+  const h = e.target.closest('[data-save]');
+  if (h) {
+    e.stopPropagation();
+    const id = +h.dataset.save;
+    const on = !state.saved.has(id);
+    on ? state.saved.add(id) : state.saved.delete(id);
+    document.querySelectorAll(`[data-save="${id}"]`).forEach(btn=>{
+      btn.setAttribute('aria-pressed', on);
+      btn.setAttribute('aria-label', on ? 'Remove from saved' : 'Save for later');
+    });
+    $('#count').textContent = state.saved.size;
+    toast(on ? 'Saved' : 'Removed from saved');
+    persist();
+    return;
+  }
+
+  /* Only open external link when clicking the Buy it button */
+  if (e.target.closest('a.cta')) {
+    e.stopPropagation();
+    return;
+  }
+
+  /* Clicking anywhere else on a product card opens the Limas product page */
+  const card = e.target.closest('[data-open]');
+  if (card) {
+    openProduct(+card.dataset.open);
+  }
+});
+
+document.addEventListener('keydown', e=>{
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')) {
+    e.preventDefault();
+    openProduct(+e.target.dataset.open);
+  }
+});
+
+function renderSaved(){
+  const list = [...state.saved].map(id=>CATALOG.find(p=>p.id===id)).filter(Boolean);
+  $('#saved-list').innerHTML = list.length ? list.map(p=>{
+    const imgs = getImgs(p);
+    return `<div class="row">
+      <div class="dot">${imgs.length?`<img src="${imgs[0]}" alt="" onerror="this.remove()">`:''}</div>
+      <div class="r-txt" data-open-saved="${p.id}"><b>${p.name}</b><span>${p.store}</span></div>
+      <a class="cta" href="${p.url}" target="_blank" rel="${REL}">Buy it</a>
+    </div>`;
+  }).join('')
+  : `<p>You haven't saved anything yet. Tap the heart on a product to keep it here.</p>`;
+}
+
+$('#saved-list').addEventListener('click', e=>{
+  const r = e.target.closest('[data-open-saved]');
+  if (r) {
+    $('#d-saved').close();
+    openProduct(+r.dataset.openSaved);
+  }
+});
+
+$('#open-saved').onclick = ()=>{ renderSaved(); $('#d-saved').showModal(); };
+$('#open-disc').onclick = $('#foot-disc').onclick = ()=> $('#d-disc').showModal();
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click', e=>{ if(e.target===d || e.target.closest('[data-close]')) d.close(); }));
+
+let t; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('on'); clearTimeout(t); t=setTimeout(()=>el.classList.remove('on'),2000); }
+
+render();
+const m = location.hash.match(/^#product-(\d+)$/);
+if (m) openProduct(+m[1], false);
+</script>
+</body>
+</html>
