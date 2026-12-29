@@ -1,0 +1,24 @@
+{
+  "name": "Limas — Curated Fashion Edit",
+  "short_name": "Limas",
+  "description": "A hand-picked edit of men's fashion from partner stores, curated in one place.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e4e8ef",
+  "theme_color": "#4a3fd1",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
